@@ -1,0 +1,6 @@
+{
+  "appId": "in.projectbazar.app",
+  "appName": "Project Bazar",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

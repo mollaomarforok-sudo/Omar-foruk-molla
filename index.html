@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#32106b">
+  <meta name="description" content="Project Bazar — সব ধরনের প্রজেক্ট খুঁজুন, সংরক্ষণ করুন ও তালিকাভুক্ত করুন।">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Project Bazar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">PB</span><div><strong>Project Bazar</strong><small>আপনার প্রজেক্ট মার্কেটপ্লেস</small></div></div>
+    <button id="installBtn" class="install-btn" hidden>অ্যাপ ইনস্টল</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">WELCOME TO PROJECT BAZAR</span>
+        <h1>আপনার পরবর্তী প্রজেক্ট<br><em>এখানেই খুঁজুন</em></h1>
+        <p>বিভিন্ন ধরনের প্রজেক্ট দেখুন, পছন্দের তালিকায় রাখুন, অথবা নিজের প্রজেক্ট বিক্রির জন্য যোগ করুন।</p>
+        <div class="hero-stats"><div><b id="projectCount">0</b><span>প্রজেক্ট</span></div><div><b>৯+</b><span>ক্যাটাগরি</span></div><div><b>২৪/৭</b><span>ব্রাউজ করুন</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-card"><span>🚀</span><b>Ideas to Projects</b><small>Discover · Create · Grow</small></div><div class="float-tag">✨ নতুন সুযোগ</div></div>
+    </section>
+
+    <nav class="tabs" aria-label="প্রধান মেনু">
+      <button class="tab active" data-tab="market">মার্কেটপ্লেস</button>
+      <button class="tab" data-tab="sell">প্রজেক্ট যোগ করুন</button>
+      <button class="tab" data-tab="saved">পছন্দের তালিকা</button>
+    </nav>
+
+    <section id="market" class="panel">
+      <div class="section-head"><div><span class="eyebrow">EXPLORE</span><h2>প্রজেক্ট খুঁজুন</h2></div><span class="result-pill"><b id="resultCount">0টি</b> ফলাফল</span></div>
+      <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="প্রজেক্টের নাম বা ধরন লিখুন..." autocomplete="off"></label>
+      <div id="categories" class="categories"></div>
+      <div id="projectGrid" class="project-grid"></div>
+    </section>
+
+    <section id="sell" class="panel" hidden>
+      <div class="section-head"><div><span class="eyebrow">SELL YOUR WORK</span><h2>নতুন প্রজেক্ট যোগ করুন</h2></div></div>
+      <form id="projectForm" class="project-form">
+        <label>প্রজেক্টের নাম<input id="pName" required maxlength="90" placeholder="যেমন: Portfolio Website"></label>
+        <label>ক্যাটাগরি<select id="pCategory" required></select></label>
+        <label>দাম (₹)<input id="pPrice" type="number" min="0" step="1" required placeholder="যেমন: 999"></label>
+        <label>বিস্তারিত<textarea id="pDescription" required rows="4" maxlength="500" placeholder="প্রজেক্ট সম্পর্কে লিখুন..."></textarea></label>
+        <label>ছবি (ঐচ্ছিক)<input id="pImage" type="file" accept="image/*"></label>
+        <button class="primary submit-btn" type="submit">＋ প্রজেক্ট প্রকাশ করুন</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="saved" class="panel" hidden>
+      <div class="section-head"><div><span class="eyebrow">YOUR COLLECTION</span><h2>পছন্দের প্রজেক্ট</h2></div></div>
+      <div id="savedGrid" class="project-grid"></div>
+    </section>
+  </main>
+
+  <footer><span class="brand-mark small">PB</span><span>© <span id="year"></span> Project Bazar</span><span>আপনার আইডিয়া, আপনার বাজার।</span></footer>
+
+  <dialog id="detailsDialog" class="details-dialog">
+    <button class="close" aria-label="বন্ধ করুন">×</button>
+    <div id="detailsContent"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
